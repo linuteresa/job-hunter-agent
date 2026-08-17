@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------------------
+# Job-Hunter Agent — 4 runs a day (morning ET / morning PT / afternoon / EOD).
+# All lines are identical: JSearch auto-limits to the first run of the day, so
+# the other three use Adzuna + the company scrapers. Times are the SERVER's
+# LOCAL time — adjust the hours to your timezone.
+#
+# Setup on the server:
+#   chmod +x run.sh
+#   crontab -e          # then paste the 4 lines below (fix the path + user)
+#   crontab -l          # verify
+# Watch output in cron.log inside the project folder.
+# ---------------------------------------------------------------------------
+
+# min hour dom mon dow   command
+0 6  * * *  /home/opc/job-hunter-agent/run.sh             >> /home/opc/job-hunter-agent/cron.log 2>&1
+0 9  * * *  /home/opc/job-hunter-agent/run.sh             >> /home/opc/job-hunter-agent/cron.log 2>&1
+0 14 * * *  /home/opc/job-hunter-agent/run.sh             >> /home/opc/job-hunter-agent/cron.log 2>&1
+0 18 * * *  /home/opc/job-hunter-agent/run.sh --heartbeat >> /home/opc/job-hunter-agent/cron.log 2>&1
+
+# Note: Oracle Linux's default user is 'opc' (path /home/opc/...).
+# On an Ubuntu image it's 'ubuntu' (/home/ubuntu/...). Change the paths to match.

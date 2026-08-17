@@ -1,0 +1,25 @@
+# Secrets & local state
+.env
+service_account.json
+.jsearch_state
+jobs.xlsx
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-1/
+venv/
+env/
+
+# Personal documents (never publish resumes / PII)
+resume/
+tailored_resumes/
+*.pdf
+*.docx
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
